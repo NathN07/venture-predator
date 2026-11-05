@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { BtnLabel } from "@/components/BtnLabel";
+import { LandingNav } from "@/components/LandingNav";
 import { Logo } from "@/components/Logo";
 import { ScoreDial } from "@/components/ScoreDial";
 import { ROUNDS } from "@/lib/rounds";
@@ -49,80 +51,151 @@ const FAQ = [
   },
 ];
 
+const TOPICS = [
+  "CAC payback",
+  "Gross margin",
+  "Net revenue retention",
+  "Logo churn",
+  "Customer concentration",
+  "Switching costs",
+  "Open-source risk",
+  "Platform risk",
+  "Sales cycle",
+  "Burn multiple",
+  "Use of funds",
+  "The lead cheque",
+];
+
+const FACTS = [
+  { value: "4", label: "rounds of questions" },
+  { value: "0–100", label: "score on every answer" },
+  { value: "80+", label: "to reach investors" },
+  { value: "Free", label: "during early access" },
+];
+
 export default async function Home() {
   const { signedIn, stats } = await load();
-  const cta = signedIn ? { href: "/onboarding", label: "Open your workspace" } : { href: "/login", label: "Start your pitch" };
+  const cta = signedIn
+    ? { href: "/onboarding", label: "Open your workspace" }
+    : { href: "/login", label: "Start your pitch" };
 
   return (
     <div className="flex-1">
-      <header className="mx-auto flex h-20 max-w-6xl items-center justify-between px-5">
-        <Logo />
-        <nav className="hidden items-center gap-7 text-sm text-muted md:flex" aria-label="Primary">
-          <a href="#how" className="hover:text-ink">How it works</a>
-          <a href="#investors" className="hover:text-ink">For investors</a>
-          <a href="#faq" className="hover:text-ink">FAQ</a>
-        </nav>
-        <Link href={signedIn ? "/onboarding" : "/login"} className="rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium transition hover:border-ink/40">
-          {signedIn ? "Open app" : "Sign in"}
-        </Link>
-      </header>
+      <LandingNav signedIn={signedIn} />
 
       {/* Hero */}
-      <section className="mx-auto grid max-w-6xl items-center gap-14 px-5 pt-10 pb-24 lg:grid-cols-[1.05fr_1fr] lg:pt-20">
-        <div>
-          <h1 className="font-display text-[44px] leading-[1.04] font-semibold tracking-tight text-balance sm:text-6xl">
-            Investors don&apos;t read decks. They read how you answer under pressure.
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            Venture Predator puts your startup through a four-round AI interrogation on unit
-            economics, moat, retention and conviction. Score 80 or higher and investors see your
-            startup, your full transcript and how to reach you.
-          </p>
-          <div className="mt-9 flex flex-wrap items-center gap-4">
-            <Link href={cta.href} className="rounded-lg bg-ink px-6 py-3.5 text-[15px] font-medium text-white transition hover:bg-ink-2">
-              {cta.label}
-            </Link>
-            <a href="#investors" className="px-2 py-3 text-[15px] font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink">
-              I&apos;m an investor
-            </a>
+      <section className="px-3 pt-24 sm:px-4">
+        <div className="relative mx-auto max-w-[88rem] overflow-hidden rounded-t-[2rem] bg-paper">
+          <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+            <span className="fs-drift-slow absolute top-[12%] left-[44%] size-24 rounded-full bg-accent-soft/70" />
+            <span className="fs-drift-medium absolute bottom-[9%] left-[40%] size-14 rounded-[40%_60%_55%_45%] bg-accent/20" />
+            <span className="fs-drift-fast absolute top-[58%] left-[47%] size-8 rotate-12 rounded-lg bg-accent/25" />
           </div>
-          <p className="mt-5 text-sm text-muted">Free in early access. Sign in with Google.</p>
-        </div>
+          <div className="grid items-center gap-8 lg:grid-cols-2">
+            <div className="relative px-[clamp(1.25rem,5vw,5rem)] pt-[clamp(3rem,7vw,5rem)] pb-4 lg:pb-[clamp(3rem,6vw,5rem)]" data-motion-sequence="fade">
+              <p className="eyebrow">AI pitch screening</p>
+              <h1 className="font-display mt-5 max-w-[40rem] text-[clamp(2.5rem,9vw,3.75rem)] leading-[0.96] tracking-[-0.065em] text-balance lg:text-[clamp(3rem,4.6vw,4.75rem)]">
+                Investors read how you answer under pressure.{" "}
+                <span className="text-accent">Not your deck.</span>
+              </h1>
+              <p className="mt-6 max-w-[34rem] text-[clamp(1.05rem,1.4vw,1.3rem)] leading-[1.55] tracking-[-0.01em] text-muted">
+                Venture Predator puts your startup through a four-round interrogation on unit
+                economics, moat, retention and conviction. Score 80 or higher and investors see
+                your startup, your full transcript and how to reach you.
+              </p>
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <Link href={cta.href} className="btn btn-primary">
+                  <BtnLabel>{cta.label}</BtnLabel>
+                </Link>
+                <a href="#investors" className="btn btn-outline">
+                  <BtnLabel>I&apos;m an investor</BtnLabel>
+                </a>
+              </div>
+              <p className="mt-5 text-sm text-muted">Free in early access. Sign in with Google.</p>
+            </div>
 
-        {/* The memorable thing: a real exchange, scored. */}
-        <div className="relative">
-          <div className="rounded-2xl border border-line bg-surface p-6 shadow-[0_24px_60px_-24px_rgba(13,20,36,0.35)]">
-            <div className="flex gap-3">
-              <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-ink text-[11px] font-semibold text-white">VP</span>
-              <div>
-                <p className="text-xs text-muted">Vesper Prey · Round 2, Moat</p>
-                <p className="mt-1 text-[16px] leading-relaxed">
-                  A large platform ships this as a free feature next year. Why does a customer still pay you?
-                </p>
+            {/* The signature visual: one real exchange, scored, inside Nova's organic blob. */}
+            <div className="relative min-h-[26rem] px-4 pb-10 sm:px-8 lg:min-h-[40rem] lg:pr-[clamp(1.25rem,3vw,3rem)] lg:pb-12" data-motion="fade" style={{ "--motion-delay": "120ms" } as React.CSSProperties}>
+              <svg className="pointer-events-none absolute size-0" aria-hidden="true">
+                <defs>
+                  <clipPath id="vp-blob" clipPathUnits="objectBoundingBox">
+                    <path d="M .22 .08 C .38 .02 .64 0 .84 .05 C .98 .09 1.02 .2 .98 .38 C .96 .52 .86 .58 .74 .66 C .62 .74 .57 .9 .43 .97 C .29 1.04 .15 .93 .1 .78 C .05 .62 .02 .48 .1 .34 C .14 .26 .16 .16 .22 .08 Z" />
+                  </clipPath>
+                </defs>
+              </svg>
+              <div
+                className="hero-zoom absolute inset-x-4 inset-y-0 bg-accent-soft sm:inset-x-8 lg:right-[clamp(1.25rem,3vw,3rem)] lg:left-0"
+                style={{ clipPath: "url(#vp-blob)" }}
+                aria-hidden="true"
+              />
+              <div className="relative mx-auto flex h-full max-w-md items-center py-8">
+                <div className="w-full rounded-3xl border border-line bg-surface p-6 shadow-[var(--shadow-strong)]">
+                  <div className="flex gap-3">
+                    <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-ink text-[11px] font-bold text-surface">VP</span>
+                    <div>
+                      <p className="text-xs text-muted">Vesper Prey · Round 2, Moat</p>
+                      <p className="mt-1 text-[16px] leading-relaxed">
+                        A large platform ships this as a free feature next year. Why does a customer still pay you?
+                      </p>
+                    </div>
+                  </div>
+                  <div className="mt-5 ml-11 rounded-2xl bg-paper p-4">
+                    <p className="text-[15px] leading-relaxed">
+                      Our integrations with the three largest freight billing systems took eight months to
+                      certify, and all nine customers close their month through them. A free feature would not
+                      replicate the audit trail finance teams are bound to
+                    </p>
+                  </div>
+                  <div className="mt-4 ml-11 flex items-start gap-3">
+                    <span className="rounded-full bg-verified px-2.5 py-0.5 text-xs font-bold text-surface tabular-nums">84</span>
+                    <p className="text-sm text-muted">Specific and defensible. Show me what happens if the platform opens its API.</p>
+                  </div>
+                  <div className="mt-6 flex items-center justify-between border-t border-line pt-5">
+                    <div>
+                      <p className="text-sm font-medium">Verified</p>
+                      <p className="text-xs text-muted">Visible to investors</p>
+                    </div>
+                    <ScoreDial score={86} size={84} label="Final" animate={false} />
+                  </div>
+                </div>
               </div>
             </div>
-            <div className="mt-5 ml-11 rounded-xl bg-paper p-4">
-              <p className="text-[15px] leading-relaxed">
-                Our integrations with the three largest freight billing systems took eight months to
-                certify, and all nine customers close their month through them. A free feature would not
-                replicate the audit trail finance teams are bound to<span className="caret" aria-hidden="true" />
-              </p>
-            </div>
-            <div className="mt-4 ml-11 flex items-start gap-3">
-              <span className="rounded bg-verified px-2 py-0.5 text-xs font-medium text-white tabular-nums">84</span>
-              <p className="text-sm text-muted">Specific and defensible. Show me what happens if the platform opens its API.</p>
-            </div>
           </div>
-          <div className="absolute -right-3 -bottom-10 hidden rounded-2xl border border-line bg-surface p-3 shadow-lg sm:block">
-            <ScoreDial score={86} size={104} label="Verified" animate={false} />
-          </div>
+
+          {/* Facts band */}
+          <dl data-motion-sequence="viewport" data-motion-profile="soft" className="grid grid-cols-2 rounded-t-[1.5rem] bg-ink px-[clamp(1rem,3vw,2.5rem)] py-[clamp(1.75rem,3vw,2.5rem)] text-surface md:grid-cols-4">
+            {FACTS.map((f, i) => (
+              <div
+                key={f.label}
+                className={`flex flex-col items-center gap-1 px-4 py-3 text-center md:py-0 ${i > 0 ? "md:border-l md:border-surface/20" : ""}`}
+              >
+                <dt className="order-2 text-sm text-surface/70">{f.label}</dt>
+                <dd className="font-display text-3xl text-accent">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      {/* Live numbers, only once there is something real to show */}
+      {/* What the interrogation covers: Nova marquee (two identical groups, seamless loop) */}
+      <section className="ui-marquee border-b border-line bg-surface py-5" aria-label="Topics the interrogation covers">
+        <div className="ui-marquee__track">
+          {[0, 1].map((n) => (
+            <ul key={n} className="ui-marquee__group" aria-hidden={n === 1}>
+              {TOPICS.map((t) => (
+                <li key={t} className="font-display text-xl tracking-[-0.03em] whitespace-nowrap text-ink/55">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </section>
+
+      {/* Live platform numbers, only once there is something real to show */}
       {stats && stats.interrogations > 0 && (
-        <section className="border-y border-line bg-surface" aria-label="Platform numbers">
-          <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-5 py-8 md:grid-cols-4">
+        <section className="border-b border-line bg-surface" aria-label="Platform numbers">
+          <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-5 py-10 md:grid-cols-4">
             <Stat label="Interrogations completed" value={String(stats.interrogations)} />
             <Stat label="Startups verified" value={String(stats.verified)} />
             <Stat label="Median score" value={String(Math.round(stats.median_score))} />
@@ -132,68 +205,76 @@ export default async function Home() {
       )}
 
       {/* How it works: a real sequence, so the numbers earn their place */}
-      <section id="how" className="mx-auto max-w-6xl scroll-mt-8 px-5 py-24">
-        <h2 className="max-w-2xl font-display text-4xl font-semibold tracking-tight text-balance">
+      <section id="how" className="mx-auto max-w-6xl scroll-mt-8 px-5 py-[clamp(4rem,8vw,7.5rem)]">
+        <div data-motion="viewport">
+        <p className="eyebrow">How it works</p>
+        <h2 className="font-display mt-4 max-w-2xl text-[clamp(2rem,4.5vw,3.5rem)] leading-[0.98] tracking-[-0.055em] text-balance">
           Four rounds, each aimed at the weakest part of your story
         </h2>
-        <ol className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2">
+        </div>
+        <ol className="mt-12 grid gap-4 md:grid-cols-2" data-motion-sequence="viewport">
           {ROUNDS.map((r) => (
-            <li key={r.n} className="bg-surface p-7">
-              <div className="flex items-baseline gap-3">
-                <span className="font-display text-3xl font-semibold text-signal tabular-nums">{r.n}</span>
-                <h3 className="font-display text-xl font-semibold">{r.title}</h3>
+            <li key={r.n} className="card-interactive rounded-3xl border border-line bg-paper p-8">
+              <div className="flex items-baseline gap-4">
+                <span className="font-display text-5xl text-accent tabular-nums">{r.n}</span>
+                <h3 className="font-display text-2xl tracking-[-0.03em]">{r.title}</h3>
               </div>
-              <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-muted">{r.blurb}</p>
+              <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-muted">{r.blurb}</p>
             </li>
           ))}
         </ol>
-        <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-muted">
+        <p className="mt-8 max-w-2xl text-[15px] leading-relaxed text-muted" data-motion="viewport">
           Each answer is scored from 0 to 100 with a short critique. Your final score blends the four rounds with your
           self-reported traction. Pass at 80 and you go on the radar.
         </p>
       </section>
 
       {/* Investors */}
-      <section id="investors" className="scroll-mt-8 bg-ink text-white">
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-24 lg:grid-cols-2">
-          <div>
-            <h2 className="font-display text-4xl font-semibold tracking-tight text-balance">
+      <section id="investors" className="scroll-mt-8 bg-accent-soft">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-[clamp(4rem,8vw,7.5rem)] lg:grid-cols-2">
+          <div data-motion="viewport">
+            <p className="eyebrow">For investors</p>
+            <h2 className="font-display mt-4 text-[clamp(2rem,4.5vw,3.5rem)] leading-[0.98] tracking-[-0.055em] text-balance">
               A deal list that has already been cross-examined
             </h2>
-            <p className="mt-5 max-w-md text-[17px] leading-relaxed text-white/65">
+            <p className="mt-5 max-w-md text-[17px] leading-relaxed text-ink/70">
               Every startup on the radar passed a structured pressure test. You read the questions, the
               answers and the critique, then decide whether to send a term sheet or ask for an intro.
             </p>
-            <Link href="/login" className="mt-8 inline-block rounded-lg bg-white px-6 py-3.5 text-[15px] font-medium text-ink transition hover:bg-paper-2">
-              Open the deal radar
+            <Link href="/login" className="btn btn-primary mt-8">
+              <BtnLabel>Open the deal radar</BtnLabel>
             </Link>
           </div>
-          <ul className="space-y-6 text-[15px] leading-relaxed text-white/80">
-            <li>
-              <span className="font-medium text-white">Live stream.</span> New verified startups appear as soon as a founder passes, with no refresh.
-            </li>
-            <li>
-              <span className="font-medium text-white">Full transcript.</span> Read every question and every answer, with the score and critique for each round.
-            </li>
-            <li>
-              <span className="font-medium text-white">Filter fast.</span> By category, minimum score or a keyword from the pitch.
-            </li>
-            <li>
-              <span className="font-medium text-white">Act in one click.</span> Send a soft term sheet with valuation, cheque size and key terms, or request an intro.
-            </li>
+          <ul className="space-y-4 self-center" data-motion-sequence="viewport">
+            {[
+              ["Live stream", "New verified startups appear as soon as a founder passes, with no refresh."],
+              ["Full transcript", "Read every question and every answer, with the score and critique for each round."],
+              ["Filter fast", "By category, minimum score or a keyword from the pitch."],
+              ["Act in one click", "Send a soft term sheet with valuation, cheque size and key terms, or request an intro."],
+            ].map(([t, d]) => (
+              <li key={t} className="card-interactive rounded-2xl border border-transparent bg-surface px-6 py-5">
+                <p className="font-display text-lg tracking-[-0.02em]">{t}</p>
+                <p className="mt-1 text-[15px] leading-relaxed text-muted">{d}</p>
+              </li>
+            ))}
           </ul>
         </div>
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="mx-auto max-w-3xl scroll-mt-8 px-5 py-24">
-        <h2 className="font-display text-4xl font-semibold tracking-tight">Questions founders ask</h2>
-        <div className="mt-10 divide-y divide-line border-y border-line">
+      <section id="faq" className="mx-auto max-w-3xl scroll-mt-8 px-5 py-[clamp(4rem,8vw,7.5rem)]">
+        <div data-motion="viewport">
+        <p className="eyebrow">FAQ</p>
+        <h2 className="font-display mt-4 text-[clamp(2rem,4.5vw,3.5rem)] leading-[0.98] tracking-[-0.055em]">
+          Questions founders ask
+        </h2>
+        </div>
+        <div className="mt-10 divide-y divide-line border-y border-line" data-accordion data-motion="viewport">
           {FAQ.map((f) => (
             <details key={f.q} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-[17px] font-medium [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-[18px] font-medium [&::-webkit-details-marker]:hidden">
                 {f.q}
-                <span className="text-muted transition group-open:rotate-45" aria-hidden="true">+</span>
+                <span className="text-2xl leading-none text-accent-ink transition group-open:rotate-45" aria-hidden="true">+</span>
               </summary>
               <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">{f.a}</p>
             </details>
@@ -201,14 +282,16 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="px-5 pb-24">
-        <div className="mx-auto max-w-6xl rounded-3xl bg-paper-2 px-8 py-16 text-center">
-          <h2 className="mx-auto max-w-xl font-display text-4xl font-semibold tracking-tight text-balance">
+      <section className="px-3 pb-[clamp(3rem,6vw,5rem)] sm:px-4">
+        <div className="mx-auto max-w-6xl rounded-[2rem] bg-paper px-8 py-[clamp(3.5rem,7vw,5.5rem)] text-center" data-motion-sequence="viewport">
+          <h2 className="font-display mx-auto max-w-xl text-[clamp(2rem,4.5vw,3.5rem)] leading-[0.98] tracking-[-0.055em] text-balance">
             Find out how your pitch holds up
           </h2>
-          <Link href={cta.href} className="mt-8 inline-block rounded-lg bg-ink px-6 py-3.5 text-[15px] font-medium text-white transition hover:bg-ink-2">
-            {cta.label}
-          </Link>
+          <div>
+            <Link href={cta.href} className="btn btn-primary mt-8">
+              <BtnLabel>{cta.label}</BtnLabel>
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -225,7 +308,7 @@ export default async function Home() {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dd className="font-display text-4xl font-semibold tabular-nums">{value}</dd>
+      <dd className="font-display text-4xl tabular-nums">{value}</dd>
       <dt className="mt-1 text-sm text-muted">{label}</dt>
     </div>
   );

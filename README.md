@@ -78,3 +78,9 @@ Open http://localhost:3000.
 - Anyone can pick the investor role. Add an approval step (for example an `investor_verified` column you flip by hand) before showing real deal flow.
 - Traction numbers are self-reported and labelled that way.
 - Add an email notification for founders when a term sheet arrives.
+
+## Design
+The interface follows the Nova template's visual language: warm cream surfaces, Satoshi type, one clay accent, pill buttons that fill on hover, and no dark section blocks except the stats band. Tokens live in `src/app/globals.css`. Nova's demo assets and fonts come with their own licences; check Satoshi's terms (Fontshare) before commercial use.
+
+### Motion
+Ported from Nova: scroll reveal (`public/js/motion.js` + `src/app/nova-motion.css`), button fill and text roll, card lift, accordion, marquee, drifting shapes, slow hero zoom, staggered card entrance, toast, mobile drawer with hamburger morph, header glass on scroll, and Lenis smooth scroll (`src/components/MotionRuntime.tsx`). All of it switches off for visitors who prefer reduced motion. Add `data-motion="viewport"` to an element, or `data-motion-sequence="viewport"` to a list, to reveal it on scroll.

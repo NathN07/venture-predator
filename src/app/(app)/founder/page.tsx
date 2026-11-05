@@ -3,6 +3,7 @@ import Link from "next/link";
 import { requireRole } from "@/lib/auth";
 import { money, scoreTone, timeAgo } from "@/lib/format";
 import type { Deal, IntroRequest, TermSheet } from "@/lib/types";
+import { BtnLabel } from "@/components/BtnLabel";
 
 export const metadata: Metadata = { title: "My pitches" };
 
@@ -46,7 +47,7 @@ export default async function FounderHome() {
 
   return (
     <div className="space-y-12">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4" data-motion="fade">
         <div>
           <h1 className="font-display text-3xl font-semibold tracking-tight">
             {first ? `${first}, your pitches` : "Your pitches"}
@@ -57,10 +58,8 @@ export default async function FounderHome() {
         </div>
         <Link
           href="/founder/new"
-          className="rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-white transition hover:bg-ink-2"
-        >
-          Start a new pitch
-        </Link>
+          className="btn btn-primary btn-sm"
+        ><BtnLabel>Start a new pitch</BtnLabel></Link>
       </div>
 
       {interest.length > 0 && (
@@ -113,10 +112,8 @@ export default async function FounderHome() {
             </p>
             <Link
               href="/founder/new"
-              className="mt-6 inline-block rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-white hover:bg-ink-2"
-            >
-              Start your first pitch
-            </Link>
+              className="btn btn-primary btn-sm mt-6 inline-block"
+            ><BtnLabel>Start your first pitch</BtnLabel></Link>
           </div>
         ) : (
           <ul className="grid gap-3">
@@ -127,7 +124,7 @@ export default async function FounderHome() {
                 <li key={d.id}>
                   <Link
                     href={`/founder/session/${d.id}`}
-                    className="flex items-center justify-between gap-4 rounded-xl border border-line bg-surface px-5 py-4 transition hover:border-ink/40"
+                    className="card-interactive flex items-center justify-between gap-4 rounded-2xl border border-line bg-surface px-5 py-4"
                   >
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
@@ -147,7 +144,7 @@ export default async function FounderHome() {
                           : `Round ${d.turns.length} of 4 in progress`}
                       </p>
                     </div>
-                    <span className={`shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium tabular-nums ${tone}`}>
+                    <span className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium tabular-nums ${tone}`}>
                       {done ? `${d.final_score}/100` : "Continue"}
                     </span>
                   </Link>

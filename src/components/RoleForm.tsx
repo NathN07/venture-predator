@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { setRole } from "@/app/actions";
+import { BtnLabel } from "@/components/BtnLabel";
 
 const OPTIONS = [
   {
@@ -68,10 +69,8 @@ export function RoleForm({ current }: { current: "founder" | "investor" | null }
 
       <button
         type="submit"
-        className="w-full rounded-lg bg-ink px-4 py-3 text-[15px] font-medium text-white transition hover:bg-ink-2"
-      >
-        Continue
-      </button>
+        className="btn btn-primary btn-sm w-full"
+      ><BtnLabel>Continue</BtnLabel></button>
     </form>
   );
 }

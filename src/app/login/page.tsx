@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { GoogleButton } from "@/components/GoogleButton";
 import { Logo } from "@/components/Logo";
@@ -24,23 +23,19 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
 
   return (
     <div className="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
-      <aside className="relative hidden flex-col justify-between bg-ink p-12 text-white lg:flex">
-        <Link href="/" className="inline-flex items-center gap-2.5">
-          <span className="font-display text-[19px] font-semibold tracking-tight">
-            Venture Predator
-          </span>
-        </Link>
+      <aside className="relative hidden flex-col justify-between bg-paper p-12 lg:flex">
+        <Logo />
         <div className="max-w-md">
-          <p className="font-display text-4xl leading-[1.1] font-semibold tracking-tight">
+          <p className="font-display text-5xl leading-[0.98] tracking-[-0.055em] text-balance">
             Four questions stand between your pitch and a term sheet.
           </p>
-          <p className="mt-6 text-[15px] leading-relaxed text-white/65">
+          <p className="mt-6 text-[16px] leading-relaxed text-muted">
             Each round targets the weakest part of your story. Pass with 80 or higher
             and your startup, along with the full transcript, is visible to investors
             on the radar.
           </p>
         </div>
-        <p className="text-sm text-white/45">Free while we are in early access.</p>
+        <p className="text-sm text-muted">Free while we are in early access.</p>
       </aside>
 
       <main className="flex flex-col justify-center px-6 py-16 sm:px-12">
@@ -48,7 +43,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
           <div className="mb-10 lg:hidden">
             <Logo />
           </div>
-          <h1 className="font-display text-3xl font-semibold tracking-tight">
+          <h1 className="font-display text-4xl tracking-[-0.05em]">
             Sign in
           </h1>
           <p className="mt-2 text-[15px] text-muted">
@@ -58,7 +53,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
           {failed && (
             <p
               role="alert"
-              className="mt-6 rounded-lg border border-signal/30 bg-signal-soft px-4 py-3 text-sm text-signal"
+              className="mt-6 rounded-xl border border-signal/30 bg-signal-soft px-4 py-3 text-sm text-signal"
             >
               Sign-in did not complete. Try again, and allow access when Google asks.
             </p>
@@ -68,7 +63,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
             {isSupabaseConfigured ? (
               <GoogleButton next={next} />
             ) : (
-              <div className="rounded-lg border border-caution/30 bg-caution-soft p-4 text-sm leading-relaxed text-caution">
+              <div className="rounded-xl border border-caution/30 bg-caution-soft p-4 text-sm leading-relaxed text-caution">
                 <p className="font-medium">Sign-in is not set up yet.</p>
                 <p className="mt-1">
                   Add <code className="font-mono">NEXT_PUBLIC_SUPABASE_URL</code> and{" "}

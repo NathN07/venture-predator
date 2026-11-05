@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Modal } from "@/components/Modal";
 import { createClient } from "@/lib/supabase/client";
 import type { Deal } from "@/lib/types";
+import { BtnLabel } from "@/components/BtnLabel";
 
 export function TermSheetModal({
   deal,
@@ -71,10 +72,8 @@ export function TermSheetModal({
         </div>
         {error && <p role="alert" className="text-sm text-signal">{error}</p>}
         <div className="flex justify-end gap-2">
-          <button type="button" onClick={onClose} className="rounded-lg px-4 py-2.5 text-sm hover:bg-paper">Cancel</button>
-          <button type="submit" disabled={busy} className="rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-white hover:bg-ink-2 disabled:opacity-60">
-            {busy ? "Sending…" : "Send term sheet"}
-          </button>
+          <button type="button" onClick={onClose} className="btn btn-quiet btn-sm"><BtnLabel>Cancel</BtnLabel></button>
+          <button type="submit" disabled={busy} className="btn btn-primary btn-sm"><BtnLabel>{busy ? "Sending…" : "Send term sheet"}</BtnLabel></button>
         </div>
       </form>
     </Modal>
@@ -129,10 +128,8 @@ export function IntroModal({
         </div>
         {error && <p role="alert" className="text-sm text-signal">{error}</p>}
         <div className="flex justify-end gap-2">
-          <button type="button" onClick={onClose} className="rounded-lg px-4 py-2.5 text-sm hover:bg-paper">Cancel</button>
-          <button type="submit" disabled={busy} className="rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-white hover:bg-ink-2 disabled:opacity-60">
-            {busy ? "Sending…" : "Send request"}
-          </button>
+          <button type="button" onClick={onClose} className="btn btn-quiet btn-sm"><BtnLabel>Cancel</BtnLabel></button>
+          <button type="submit" disabled={busy} className="btn btn-primary btn-sm"><BtnLabel>{busy ? "Sending…" : "Send request"}</BtnLabel></button>
         </div>
       </form>
     </Modal>

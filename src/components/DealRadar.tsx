@@ -37,6 +37,13 @@ export function DealRadar({
   const [modal, setModal] = useState<"term" | "intro" | null>(null);
   const [terms, setTerms] = useState(new Set(sentTerms));
   const [intros, setIntros] = useState(new Set(sentIntros));
+  const [toast, setToast] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(null), 4000);
+    return () => clearTimeout(t);
+  }, [toast]);
 
   const pull = useCallback(async (id: string) => {
     const supabase = createClient();
@@ -100,7 +107,7 @@ export function DealRadar({
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4" data-motion="fade">
         <div>
           <h1 className="font-display text-3xl font-semibold tracking-tight">Deal radar</h1>
           <p className="mt-1.5 text-[15px] text-muted">
@@ -108,8 +115,10 @@ export function DealRadar({
           </p>
         </div>
         <div className="flex items-center gap-2 text-sm text-muted" role="status">
-          <span className={`size-2.5 rounded-full ${live ? "live-dot bg-verified" : "bg-line"}`} aria-hidden="true" />
-          {live ? "Live: new deals appear automatically" : "Connecting…"}
+          <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${live ? "border-verified/40 bg-verified-soft text-verified" : "border-line text-muted"}`}>
+            {live ? "Live" : "Connecting"}
+          </span>
+          {live ? "New deals appear automatically" : "Waiting for the live connection"}
         </div>
       </div>
 
@@ -133,13 +142,13 @@ export function DealRadar({
             ))}
           </select>
         </div>
-        <div className="flex rounded-lg border border-line bg-surface p-0.5" role="group" aria-label="Minimum score">
+        <div className="flex rounded-full border border-line bg-surface p-0.5" role="group" aria-label="Minimum score">
           {MIN_SCORES.map((m) => (
             <button
               key={m}
               onClick={() => setMinScore(m)}
               aria-pressed={minScore === m}
-              className={`rounded-md px-3 py-1.5 text-sm tabular-nums transition ${minScore === m ? "bg-ink text-white" : "text-muted hover:text-ink"}`}
+              className={`rounded-full px-3.5 py-1.5 text-sm tabular-nums transition ${minScore === m ? "bg-ink text-surface" : "text-muted hover:text-ink"}`}
             >
               {m}+
             </button>
@@ -160,13 +169,17 @@ export function DealRadar({
         </div>
       ) : (
         <ul className="mt-6 grid gap-3">
-          {visible.map((d) => {
+          {visible.map((d, i) => {
             const s = d.startups;
             return (
-              <li key={d.id}>
+              <li
+                key={`${category}-${minScore}-${d.id}`}
+                className="card-in"
+                style={{ "--reveal-delay": `${Math.min(i, 8) * 70}ms` } as React.CSSProperties}
+              >
                 <button
                   onClick={() => setOpenId(d.id)}
-                  className="flex w-full items-start justify-between gap-5 rounded-xl border border-line bg-surface px-5 py-4 text-left transition hover:border-ink/40"
+                  className="card-interactive flex w-full items-start justify-between gap-5 rounded-2xl border border-line bg-surface px-5 py-4 text-left"
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -184,7 +197,7 @@ export function DealRadar({
                       {money(s.mrr)} MRR · {s.mom_growth}% MoM · {s.contracts} customers · {timeAgo(d.completed_at)}
                     </p>
                   </div>
-                  <span className={`shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold tabular-nums ${TONE[scoreTone(d.final_score ?? 0)]}`}>
+                  <span className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-semibold tabular-nums ${TONE[scoreTone(d.final_score ?? 0)]}`}>
                     {d.final_score}
                   </span>
                 </button>
@@ -192,6 +205,15 @@ export function DealRadar({
             );
           })}
         </ul>
+      )}
+
+      {toast && (
+        <div
+          role="status"
+          className="toast-in fixed right-4 bottom-4 z-[70] max-w-sm rounded-2xl border border-line bg-surface px-5 py-4 text-sm shadow-[var(--shadow-strong)]"
+        >
+          {toast}
+        </div>
       )}
 
       {open && (
@@ -212,7 +234,10 @@ export function DealRadar({
           deal={open}
           userId={userId}
           onClose={() => setModal(null)}
-          onSent={() => setTerms((p) => new Set(p).add(open.id))}
+          onSent={() => {
+            setTerms((p) => new Set(p).add(open.id));
+            setToast("Term sheet sent. The founder will see it on their pitches page.");
+          }}
         />
       )}
       {open && modal === "intro" && (
@@ -220,7 +245,10 @@ export function DealRadar({
           deal={open}
           userId={userId}
           onClose={() => setModal(null)}
-          onSent={() => setIntros((p) => new Set(p).add(open.id))}
+          onSent={() => {
+            setIntros((p) => new Set(p).add(open.id));
+            setToast("Intro requested. The founder will see your message.");
+          }}
         />
       )}
     </div>

@@ -1,0 +1,350 @@
+/* Nova motion system, ported from the Nova Astro template.
+   Scroll reveal, button text roll, card lift, accordion, marquee, drifting shapes,
+   slow zoom, staggered card entrance, toast, mobile drawer, header glass, Lenis. */
+
+@layer components {
+  /* ---- Button text roll (Nova Button text swap) ---- */
+  .btn-text-wrap {
+    display: grid;
+    overflow: hidden;
+    line-height: 1.5;
+    white-space: nowrap;
+    justify-items: center;
+  }
+  .btn-text-default,
+  .btn-text-hover {
+    grid-area: 1 / 1;
+    transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1), opacity 600ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+  }
+  .btn-text-hover {
+    transform: translateY(105%);
+    opacity: 0;
+  }
+  .btn:hover:not(:disabled) .btn-text-default,
+  .btn:focus-visible:not(:disabled) .btn-text-default {
+    transform: translateY(-105%);
+    opacity: 0;
+  }
+  .btn:hover:not(:disabled) .btn-text-hover,
+  .btn:focus-visible:not(:disabled) .btn-text-hover {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* ---- Interactive cards lift on hover (Nova .ui-card-interactive) ---- */
+  .card-interactive {
+    transition:
+      transform 250ms cubic-bezier(0.33, 1, 0.68, 1),
+      box-shadow 250ms cubic-bezier(0.33, 1, 0.68, 1),
+      border-color 250ms cubic-bezier(0.33, 1, 0.68, 1);
+    will-change: transform, box-shadow;
+  }
+  .card-interactive:hover {
+    transform: translateY(-0.25rem);
+    border-color: color-mix(in oklch, var(--color-accent) 60%, var(--color-line));
+    box-shadow: 0 1.625rem 4rem color-mix(in oklch, var(--color-ink) 12%, transparent);
+  }
+
+  /* ---- Accordion: smooth height expansion, no JS (Nova [data-accordion]) ---- */
+  [data-accordion] details {
+    interpolate-size: allow-keywords;
+  }
+  [data-accordion] details::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: clip;
+    transition:
+      content-visibility 300ms allow-discrete,
+      block-size 300ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 250ms ease;
+  }
+  [data-accordion] details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+
+  /* ---- Scroll reveal engine (Nova motion.css). JS only toggles data-motion-visible. ---- */
+  :root {
+    --motion-duration: 1000ms;
+    --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --motion-stagger: 120ms;
+    --motion-blur: 3px;
+    --motion-distance: 0.6rem;
+  }
+  html[data-motion-ready] [data-motion="fade"],
+  html[data-motion-ready] [data-motion="viewport"],
+  html[data-motion-ready] [data-motion-sequence="fade"] > *,
+  html[data-motion-ready] [data-motion-sequence="viewport"] > *,
+  html[data-motion-ready] [data-motion-auto-target] {
+    opacity: 0;
+    filter: blur(var(--motion-blur));
+    translate: 0 var(--motion-distance);
+    transition:
+      opacity var(--motion-duration) var(--motion-ease) var(--motion-delay, 0ms),
+      filter var(--motion-duration) var(--motion-ease) var(--motion-delay, 0ms),
+      translate var(--motion-duration) var(--motion-ease) var(--motion-delay, 0ms),
+      transform 250ms cubic-bezier(0.33, 1, 0.68, 1) 0ms,
+      box-shadow 250ms cubic-bezier(0.33, 1, 0.68, 1) 0ms,
+      border-color 250ms cubic-bezier(0.33, 1, 0.68, 1) 0ms,
+      background-color 250ms cubic-bezier(0.33, 1, 0.68, 1) 0ms,
+      color 250ms cubic-bezier(0.33, 1, 0.68, 1) 0ms !important;
+  }
+  html[data-motion-ready] [data-motion="fade"][data-motion-visible],
+  html[data-motion-ready] [data-motion="viewport"][data-motion-visible],
+  html[data-motion-ready] [data-motion-sequence="fade"] > *[data-motion-visible],
+  html[data-motion-ready] [data-motion-sequence="viewport"] > *[data-motion-visible],
+  html[data-motion-ready] [data-motion-auto-target][data-motion-visible] {
+    opacity: 1;
+    filter: blur(0);
+    translate: 0 0;
+  }
+  html[data-motion-ready] [data-motion-sequence="fade"] > *,
+  html[data-motion-ready] [data-motion-sequence="viewport"] > * {
+    --motion-delay: calc(var(--motion-order, 0) * var(--motion-stagger));
+  }
+  html[data-motion-ready] [data-motion-auto-target] {
+    --motion-delay: calc(var(--motion-auto-order, 0) * var(--motion-stagger));
+  }
+  html[data-motion-ready] [data-motion-profile="soft"] > * {
+    --motion-duration: 950ms;
+    --motion-stagger: 120ms;
+    --motion-blur: 2px;
+    --motion-distance: 0.4rem;
+  }
+  html[data-motion-ready] [data-motion-media] {
+    filter: none;
+  }
+  html[data-motion-ready] [data-motion-skip] {
+    opacity: 1;
+    filter: none;
+    translate: none;
+    transition: none;
+  }
+  /* Cards keep the reveal and still lift on hover once visible. */
+  html[data-motion-ready] .card-interactive[data-motion-visible] {
+    opacity: 1;
+    filter: blur(0);
+    translate: 0 0;
+    transition:
+      opacity var(--motion-duration) var(--motion-ease) var(--motion-delay, 0ms),
+      filter var(--motion-duration) var(--motion-ease) var(--motion-delay, 0ms),
+      translate var(--motion-duration) var(--motion-ease) var(--motion-delay, 0ms),
+      transform 250ms cubic-bezier(0.33, 1, 0.68, 1) 0ms,
+      box-shadow 250ms cubic-bezier(0.33, 1, 0.68, 1) 0ms,
+      border-color 250ms cubic-bezier(0.33, 1, 0.68, 1) 0ms;
+  }
+
+  /* ---- Smooth scroll (Lenis) ---- */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+
+  /* ---- Marquee (Nova ui-marquee): one track, two identical groups, seamless at -50% ---- */
+  .ui-marquee {
+    --ui-marquee-duration: 46s;
+    overflow: hidden;
+  }
+  .ui-marquee__track {
+    display: flex;
+    width: max-content;
+    animation: ui-marquee-scroll var(--ui-marquee-duration) linear infinite;
+    will-change: transform;
+  }
+  .ui-marquee:hover .ui-marquee__track {
+    animation-play-state: paused;
+  }
+  .ui-marquee__group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 3rem;
+    padding-inline: 1.5rem;
+  }
+
+  /* ---- Drifting shapes (Nova FloatingShapes) ---- */
+  .fs-drift-slow { animation: fs-drift-slow 12s ease-in-out infinite; }
+  .fs-drift-medium { animation: fs-drift-medium 8s ease-in-out infinite; }
+  .fs-drift-fast { animation: fs-drift-fast 5.5s ease-in-out infinite; }
+
+  /* ---- Slow zoom (Nova hero-zoom / ken-burns) ---- */
+  .hero-zoom {
+    animation: hero-zoom 6s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+  }
+
+  /* ---- Staggered card entrance (Nova card-in) ---- */
+  .card-in {
+    opacity: 0;
+    animation: card-in 820ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
+
+  /* ---- Toast (Nova toast-slide-in) ---- */
+  .toast-in {
+    animation: toast-slide-in 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* ---- Mobile drawer + hamburger morph (Nova navigation.css) ---- */
+  .nav-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    visibility: hidden;
+    pointer-events: none;
+    transition: visibility 0s linear 700ms;
+  }
+  .nav-drawer.is-open {
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+  .nav-drawer__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgb(22 22 22 / 0.4);
+    opacity: 0;
+    transition: opacity 500ms ease;
+  }
+  .nav-drawer.is-open .nav-drawer__backdrop {
+    opacity: 1;
+  }
+  .nav-drawer__sheet {
+    position: absolute;
+    inset-inline: 0.75rem;
+    top: 0.75rem;
+    border-radius: 1.75rem;
+    background: var(--color-surface);
+    padding: 1.25rem 1.5rem 1.75rem;
+    transform: translateY(-110%);
+    transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: var(--shadow-strong);
+  }
+  .nav-drawer.is-open .nav-drawer__sheet {
+    transform: translateY(0);
+  }
+  .nav-drawer__link {
+    display: block;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    opacity: 0;
+    transform: translateY(0.75rem);
+    transition: opacity 500ms ease, transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .nav-drawer.is-open .nav-drawer__link {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: calc(180ms + var(--i, 0) * 70ms);
+  }
+  .nav-burger {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+  }
+  .nav-burger__bar {
+    display: block;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-ink);
+    transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1), opacity 250ms ease;
+  }
+  .nav-burger.is-open .nav-burger__bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-burger.is-open .nav-burger__bar:nth-child(2) { opacity: 0; }
+  .nav-burger.is-open .nav-burger__bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ---- Header glass after the first screen (Nova is-scrolled) ---- */
+  .site-header {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    transition: background-color 400ms ease, border-color 400ms ease, box-shadow 400ms ease, backdrop-filter 400ms ease;
+  }
+  .site-header.is-scrolled {
+    background: color-mix(in oklab, var(--color-surface) 88%, transparent);
+    border-color: var(--color-line);
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(14px);
+  }
+}
+
+@keyframes ui-marquee-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes fs-drift-slow {
+  0% { transform: translateY(0) translateX(0) scale(1) rotate(0deg); }
+  25% { transform: translateY(-28px) translateX(18px) scale(1.06) rotate(4deg); }
+  50% { transform: translateY(-12px) translateX(30px) scale(1.03) rotate(2deg); }
+  75% { transform: translateY(10px) translateX(8px) scale(0.97) rotate(-2deg); }
+  100% { transform: translateY(0) translateX(0) scale(1) rotate(0deg); }
+}
+@keyframes fs-drift-medium {
+  0% { transform: translateY(0) translateX(0) scale(1) rotate(0deg); }
+  33% { transform: translateY(-20px) translateX(-22px) scale(1.05) rotate(-3deg); }
+  66% { transform: translateY(12px) translateX(-10px) scale(0.96) rotate(2deg); }
+  100% { transform: translateY(0) translateX(0) scale(1) rotate(0deg); }
+}
+@keyframes fs-drift-fast {
+  0% { transform: translateY(0) translateX(0) scale(1); }
+  40% { transform: translateY(-14px) translateX(14px) scale(1.07); }
+  70% { transform: translateY(6px) translateX(-8px) scale(0.95); }
+  100% { transform: translateY(0) translateX(0) scale(1); }
+}
+@keyframes hero-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+@keyframes card-in {
+  0% { opacity: 0; transform: translate3d(0, 1.1rem, 0) scale(0.982); }
+  62% { opacity: 1; transform: translate3d(0, -0.09rem, 0) scale(1.004); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes toast-slide-in {
+  from { opacity: 0; transform: translateY(0.75rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Reduced motion: no animation, everything visible (Nova contract). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  [data-motion="fade"],
+  [data-motion="viewport"],
+  [data-motion-sequence="fade"] > *,
+  [data-motion-sequence="viewport"] > *,
+  [data-motion-auto-target] {
+    opacity: 1 !important;
+    filter: none !important;
+    translate: none !important;
+  }
+  .card-in {
+    opacity: 1 !important;
+  }
+  .card-interactive:hover {
+    transform: none;
+  }
+}

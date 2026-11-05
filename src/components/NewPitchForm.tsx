@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { CATEGORIES } from "@/lib/rounds";
+import { BtnLabel } from "@/components/BtnLabel";
 
 type Form = {
   name: string;
@@ -186,10 +187,8 @@ export function NewPitchForm({
         <button
           type="submit"
           disabled={busy}
-          className="rounded-lg bg-ink px-5 py-3 text-[15px] font-medium text-white transition hover:bg-ink-2 disabled:opacity-60"
-        >
-          {busy ? "Preparing your first question…" : "Begin interrogation"}
-        </button>
+          className="btn btn-primary"
+        ><BtnLabel>{busy ? "Preparing your first question…" : "Begin interrogation"}</BtnLabel></button>
       </div>
     </form>
   );

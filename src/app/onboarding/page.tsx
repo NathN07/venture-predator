@@ -12,7 +12,7 @@ export default async function OnboardingPage() {
   return (
     <main className="flex min-h-screen flex-col items-center px-6 py-14">
       <Logo />
-      <div className="mt-16 w-full max-w-md">
+      <div className="mt-16 w-full max-w-md" data-motion="fade">
         <h1 className="font-display text-3xl font-semibold tracking-tight">
           Welcome{name ? `, ${name}` : ""}.
         </h1>

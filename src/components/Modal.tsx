@@ -36,6 +36,7 @@ export function Modal({
   return (
     <div
       className={`fixed inset-0 z-50 flex bg-ink/45 ${side ? "justify-end" : "items-center justify-center p-4"}`}
+      data-lenis-prevent
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
     >
       <div

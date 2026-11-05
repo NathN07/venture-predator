@@ -6,6 +6,7 @@ import { ScoreDial } from "@/components/ScoreDial";
 import { ROUNDS, TOTAL_ROUNDS, VERIFY_THRESHOLD } from "@/lib/rounds";
 import { scoreTone } from "@/lib/format";
 import type { Interrogation as Run } from "@/lib/types";
+import { BtnLabel } from "@/components/BtnLabel";
 
 const BAR = {
   verified: "bg-verified",
@@ -119,9 +120,9 @@ export function Interrogation({
                       <button
                         type="submit"
                         disabled={answer.trim().length < 10}
-                        className="rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-white transition hover:bg-ink-2 disabled:opacity-40"
+                        className="btn btn-primary btn-sm"
                       >
-                        {t.round === TOTAL_ROUNDS ? "Submit final answer" : "Submit answer"}
+                        <BtnLabel>{t.round === TOTAL_ROUNDS ? "Submit final answer" : "Submit answer"}</BtnLabel>
                       </button>
                     </div>
                     {error && (
@@ -219,13 +220,9 @@ function Verdict({ run }: { run: Run }) {
       )}
 
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link href="/founder" className="rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-white hover:bg-ink-2">
-          Back to my pitches
-        </Link>
+        <Link href="/founder" className="btn btn-primary btn-sm"><BtnLabel>Back to my pitches</BtnLabel></Link>
         {!passed && (
-          <Link href="/founder/new" className="rounded-lg border border-ink/20 bg-surface px-4 py-2.5 text-sm font-medium hover:bg-paper">
-            Pitch again
-          </Link>
+          <Link href="/founder/new" className="btn btn-outline btn-sm"><BtnLabel>Pitch again</BtnLabel></Link>
         )}
       </div>
     </div>

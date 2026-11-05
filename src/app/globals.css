@@ -1,50 +1,164 @@
 @import "tailwindcss";
+@import "./nova-motion.css";
 
+/* Nova palette: warm cream surfaces, near-black ink, one clay accent. */
 @theme {
-  --color-paper: #f4f5f7;
-  --color-paper-2: #eaecf0;
-  --color-surface: #ffffff;
-  --color-ink: #0d1424;
-  --color-ink-2: #1c2538;
-  --color-muted: #5b6475;
-  --color-line: #d9dce3;
-  --color-signal: #d6243a;
-  --color-signal-soft: #fbe9ec;
-  --color-verified: #0b8a5f;
-  --color-verified-soft: #e3f4ec;
-  --color-caution: #a8660d;
-  --color-caution-soft: #fbf0dc;
+  --color-paper: #f4f0e9;
+  --color-paper-2: #eee8df;
+  --color-surface: #fffdf9;
+  --color-ink: #161616;
+  --color-ink-2: #2e2b28;
+  --color-muted: #68635d;
+  --color-line: #ddd4c9;
+  --color-accent: #b98b6e;
+  --color-accent-soft: #ead9cc;
+  --color-accent-ink: #7a4f35;
+  --color-signal: #b42318;
+  --color-signal-soft: #fbe4e1;
+  --color-verified: #2f6b4f;
+  --color-verified-soft: #dcefe4;
+  --color-caution: #9a621b;
+  --color-caution-soft: #f8e7c8;
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-display: "Bricolage Grotesque Variable", var(--font-geist-sans), sans-serif;
+  --font-sans: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-soft: 0 14px 40px -24px rgb(22 22 22 / 0.28);
+  --shadow-strong: 0 28px 80px -32px rgb(22 22 22 / 0.38);
+}
+
+@font-face {
+  font-family: "Satoshi";
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/satoshi-400.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Satoshi";
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/satoshi-500.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Satoshi";
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/satoshi-700.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Satoshi";
+  font-weight: 900;
+  font-display: swap;
+  src: url(/fonts/satoshi-900.woff2) format("woff2");
 }
 
 html {
   color-scheme: light;
-  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--color-paper);
+  background: var(--color-surface);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--color-ink);
-  color: #fff;
+  background: var(--color-accent);
+  color: var(--color-ink);
 }
 
 :focus-visible {
   outline: 2px solid var(--color-ink);
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
-.font-display {
-  font-variation-settings: "wdth" 90;
+@layer components {
+  /* Headings: tight, heavy, Nova-style. Utilities (tracking-*, leading-*) still win. */
+  .font-display {
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-accent-ink);
+  }
+
+  /* Pill buttons that fill on hover. */
+  .btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    overflow: hidden;
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    padding: 0.85rem 1.75rem;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: color 0.35s ease, border-color 0.35s ease;
+  }
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: translateY(101%);
+    transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn:hover::after {
+    transform: translateY(0);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn:disabled::after {
+    display: none;
+  }
+  .btn-sm {
+    padding: 0.6rem 1.25rem;
+    font-size: 14px;
+  }
+  .btn-primary {
+    background: var(--color-ink);
+    color: var(--color-surface);
+  }
+  .btn-primary::after {
+    background: var(--color-accent);
+  }
+  .btn-primary:hover:not(:disabled) {
+    color: var(--color-ink);
+  }
+  .btn-outline {
+    border-color: var(--color-ink);
+    color: var(--color-ink);
+    background: transparent;
+  }
+  .btn-outline::after {
+    background: var(--color-ink);
+  }
+  .btn-outline:hover:not(:disabled) {
+    color: var(--color-surface);
+  }
+  .btn-quiet {
+    color: var(--color-ink);
+    background: transparent;
+  }
+  .btn-quiet::after {
+    background: var(--color-paper-2);
+  }
 }
 
 @keyframes caret {
@@ -54,7 +168,7 @@ body {
 }
 .caret {
   display: inline-block;
-  width: 7px;
+  width: 2px;
   height: 1.05em;
   margin-left: 2px;
   vertical-align: -0.15em;
@@ -81,44 +195,22 @@ body {
   animation: slide-in 0.22s ease-out both;
 }
 
-@keyframes pulse-ring {
-  0% {
-    box-shadow: 0 0 0 0 rgb(11 138 95 / 0.45);
-  }
-  100% {
-    box-shadow: 0 0 0 8px rgb(11 138 95 / 0);
-  }
-}
-.live-dot {
-  animation: pulse-ring 1.8s ease-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-  }
-}
-
 /* form controls */
 .field {
   width: 100%;
   border: 1px solid var(--color-line);
   background: var(--color-surface);
-  border-radius: 8px;
-  padding: 0.6rem 0.75rem;
+  border-radius: 0.75rem;
+  padding: 0.7rem 0.9rem;
   font-size: 15px;
   color: var(--color-ink);
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 .field::placeholder {
-  color: #9aa1b0;
+  color: #9b9389;
 }
 .field:focus {
   outline: none;
   border-color: var(--color-ink);
-  box-shadow: 0 0 0 3px rgb(13 20 36 / 0.1);
+  box-shadow: 0 0 0 3px rgb(185 139 110 / 0.3);
 }

@@ -5,6 +5,7 @@ import { ScoreDial } from "@/components/ScoreDial";
 import { ROUNDS } from "@/lib/rounds";
 import { money, scoreTone, timeAgo } from "@/lib/format";
 import type { Deal } from "@/lib/types";
+import { BtnLabel } from "@/components/BtnLabel";
 
 const BAR = {
   verified: "bg-verified",
@@ -114,17 +115,13 @@ export function DealDrawer({
         <button
           onClick={onTerm}
           disabled={termSent}
-          className="rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-white hover:bg-ink-2 disabled:opacity-50"
-        >
-          {termSent ? "Term sheet sent" : "Send soft term sheet"}
-        </button>
+          className="btn btn-primary btn-sm"
+        ><BtnLabel>{termSent ? "Term sheet sent" : "Send soft term sheet"}</BtnLabel></button>
         <button
           onClick={onIntro}
           disabled={introSent}
-          className="rounded-lg border border-line px-4 py-2.5 text-sm font-medium hover:bg-paper disabled:opacity-50"
-        >
-          {introSent ? "Intro requested" : "Request intro"}
-        </button>
+          className="btn btn-outline btn-sm"
+        ><BtnLabel>{introSent ? "Intro requested" : "Request intro"}</BtnLabel></button>
       </div>
     </Modal>
   );

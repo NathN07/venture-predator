@@ -31,7 +31,7 @@ export function AppHeader({
               <Link
                 key={l.href}
                 href={l.href}
-                className="rounded-md px-3 py-1.5 text-sm text-muted transition hover:bg-paper hover:text-ink"
+                className="rounded-full px-4 py-1.5 text-sm font-medium text-muted transition hover:bg-paper hover:text-ink"
               >
                 {l.label}
               </Link>
@@ -58,7 +58,7 @@ export function AppHeader({
             )}
             <span className="hidden max-w-[140px] truncate text-sm sm:block">{name}</span>
           </summary>
-          <div className="absolute right-0 mt-2 w-60 rounded-xl border border-line bg-surface p-1.5 shadow-lg">
+          <div className="absolute right-0 mt-2 w-60 rounded-2xl border border-line bg-surface p-1.5 shadow-[var(--shadow-strong)]">
             <div className="px-3 py-2">
               <div className="truncate text-sm font-medium">{name}</div>
               <div className="truncate text-xs text-muted">{email}</div>
