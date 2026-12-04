@@ -9,10 +9,14 @@ export async function setRole(formData: FormData) {
   if (role !== "founder" && role !== "investor") redirect("/onboarding");
 
   const { supabase, user } = await requireUser();
-  await supabase
+  const { error } = await supabase
     .from("profiles")
     .update({ role, firm: role === "investor" ? firm || null : null })
     .eq("id", user.id);
+  if (error) {
+    console.error("setRole failed", error);
+    redirect(`/onboarding?error=${encodeURIComponent(error.message)}`);
+  }
 
   redirect(`/${role}`);
 }

@@ -232,3 +232,16 @@ begin
   alter publication supabase_realtime add table public.interrogations;
 exception when duplicate_object then null;
 end $$;
+
+-- ---------------------------------------------------------------------------
+-- Table privileges for the Data API. RLS (above) still decides which rows a
+-- user can touch; these grants only let signed-in users reach the tables.
+-- Interrogations stay read-only for browsers (no insert/update policy).
+-- ---------------------------------------------------------------------------
+grant usage on schema public to anon, authenticated, service_role;
+grant select, update on public.profiles to authenticated;
+grant select, insert, update, delete on public.startups to authenticated;
+grant select on public.interrogations to authenticated;
+grant select, insert on public.term_sheets to authenticated;
+grant select, insert on public.intro_requests to authenticated;
+grant all on all tables in schema public to service_role;
