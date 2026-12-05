@@ -66,6 +66,12 @@ const TOPICS = [
   "The lead cheque",
 ];
 
+const SAMPLE_DEALS = [
+  { name: "Tidewell", cat: "Logistics", line: "$42k MRR · 14% MoM · 9 customers", score: 91 },
+  { name: "Ledgerloop", cat: "Fintech", line: "$68k MRR · 9% MoM · 31 customers", score: 87 },
+  { name: "Parcelwise", cat: "SaaS", line: "$25k MRR · 18% MoM · 12 customers", score: 84 },
+];
+
 const FACTS = [
   { value: "4", label: "rounds of questions" },
   { value: "0–100", label: "score on every answer" },
@@ -85,10 +91,10 @@ export default async function Home() {
 
       {/* Hero */}
       <section className="px-3 pt-24 sm:px-4">
-        <div className="relative mx-auto max-w-[88rem] overflow-hidden rounded-t-[2rem] bg-paper">
+        <div className="hero-glow relative mx-auto max-w-[88rem] overflow-hidden rounded-t-[2rem] bg-paper">
           <div className="pointer-events-none absolute inset-0" aria-hidden="true">
             <span className="fs-drift-slow absolute top-[12%] left-[44%] size-24 rounded-full bg-accent-soft/70" />
-            <span className="fs-drift-medium absolute bottom-[9%] left-[40%] size-14 rounded-[40%_60%_55%_45%] bg-accent/20" />
+            <span className="fs-drift-medium absolute bottom-[26%] left-[40%] size-14 rounded-[40%_60%_55%_45%] bg-accent/20" />
             <span className="fs-drift-fast absolute top-[58%] left-[47%] size-8 rotate-12 rounded-lg bg-accent/25" />
           </div>
           <div className="grid items-center gap-8 lg:grid-cols-2">
@@ -96,7 +102,7 @@ export default async function Home() {
               <p className="eyebrow">AI pitch screening</p>
               <h1 className="font-display mt-5 max-w-[40rem] text-[clamp(2.5rem,9vw,3.75rem)] leading-[0.96] tracking-[-0.065em] text-balance lg:text-[clamp(3rem,4.6vw,4.75rem)]">
                 Investors read how you answer under pressure.{" "}
-                <span className="text-accent">Not your deck.</span>
+                <span className="bg-gradient-to-r from-accent via-accent to-accent-ink bg-clip-text text-transparent">Not your deck.</span>
               </h1>
               <p className="mt-6 max-w-[34rem] text-[clamp(1.05rem,1.4vw,1.3rem)] leading-[1.55] tracking-[-0.01em] text-muted">
                 Venture Predator puts your startup through a four-round interrogation on unit
@@ -129,7 +135,15 @@ export default async function Home() {
                 aria-hidden="true"
               />
               <div className="relative mx-auto flex h-full max-w-md items-center py-8">
-                <div className="w-full rounded-3xl border border-line bg-surface p-6 shadow-[var(--shadow-strong)]">
+                <div className="fs-drift-slow absolute -top-1 -right-2 z-10 hidden items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2 text-xs font-medium shadow-[var(--shadow-soft)] sm:flex lg:-right-8" aria-hidden="true">
+                  <span className="rounded-full bg-verified-soft px-2 py-0.5 font-bold text-verified tabular-nums">91</span>
+                  New on the radar
+                </div>
+                <div className="fs-drift-medium absolute -bottom-1 -left-2 z-10 hidden items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2 text-xs font-medium shadow-[var(--shadow-soft)] sm:flex lg:-left-10" aria-hidden="true">
+                  <span className="rounded-full bg-accent-soft px-2 py-0.5 font-bold text-accent-ink">Term sheet</span>
+                  received
+                </div>
+                <div className="card-glow w-full rounded-3xl border border-line bg-surface p-6 shadow-[var(--shadow-strong)]">
                   <div className="flex gap-3">
                     <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-ink text-[11px] font-bold text-surface">VP</span>
                     <div>
@@ -170,7 +184,7 @@ export default async function Home() {
                 className={`flex flex-col items-center gap-1 px-4 py-3 text-center md:py-0 ${i > 0 ? "md:border-l md:border-surface/20" : ""}`}
               >
                 <dt className="order-2 text-sm text-surface/70">{f.label}</dt>
-                <dd className="font-display text-3xl text-accent">{f.value}</dd>
+                <dd className="font-display text-[clamp(2rem,3.4vw,2.75rem)] text-accent">{f.value}</dd>
               </div>
             ))}
           </dl>
@@ -214,12 +228,13 @@ export default async function Home() {
         </div>
         <ol className="mt-12 grid gap-4 md:grid-cols-2" data-motion-sequence="viewport">
           {ROUNDS.map((r) => (
-            <li key={r.n} className="card-interactive rounded-3xl border border-line bg-paper p-8">
-              <div className="flex items-baseline gap-4">
-                <span className="font-display text-5xl text-accent tabular-nums">{r.n}</span>
+            <li key={r.n} className="card-interactive round-card relative overflow-hidden rounded-3xl border border-line bg-paper p-8">
+              <span className="pointer-events-none absolute -top-6 -right-2 font-display text-[9rem] leading-none text-accent/10 tabular-nums select-none" aria-hidden="true">{r.n}</span>
+              <div className="relative flex items-center gap-4">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ink font-display text-lg text-surface tabular-nums">{r.n}</span>
                 <h3 className="font-display text-2xl tracking-[-0.03em]">{r.title}</h3>
               </div>
-              <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-muted">{r.blurb}</p>
+              <p className="relative mt-4 max-w-sm text-[15px] leading-relaxed text-muted">{r.blurb}</p>
             </li>
           ))}
         </ol>
@@ -245,20 +260,44 @@ export default async function Home() {
               <BtnLabel>Open the deal radar</BtnLabel>
             </Link>
           </div>
-          <ul className="space-y-4 self-center" data-motion-sequence="viewport">
-            {[
-              ["Live stream", "New verified startups appear as soon as a founder passes, with no refresh."],
-              ["Full transcript", "Read every question and every answer, with the score and critique for each round."],
-              ["Filter fast", "By category, minimum score or a keyword from the pitch."],
-              ["Act in one click", "Send a soft term sheet with valuation, cheque size and key terms, or request an intro."],
-            ].map(([t, d]) => (
-              <li key={t} className="card-interactive rounded-2xl border border-transparent bg-surface px-6 py-5">
-                <p className="font-display text-lg tracking-[-0.02em]">{t}</p>
-                <p className="mt-1 text-[15px] leading-relaxed text-muted">{d}</p>
-              </li>
-            ))}
-          </ul>
+          <div className="self-center" data-motion="viewport" style={{ "--motion-delay": "100ms" } as React.CSSProperties}>
+            <div className="card-glow rounded-3xl border border-line bg-surface p-5 shadow-[var(--shadow-strong)]">
+              <div className="flex items-center justify-between px-1 pb-4">
+                <p className="font-display text-lg tracking-[-0.02em]">Deal radar</p>
+                <span className="rounded-full border border-verified/40 bg-verified-soft px-2.5 py-0.5 text-xs font-semibold text-verified">Live</span>
+              </div>
+              <ul className="grid gap-2.5">
+                {SAMPLE_DEALS.map((d) => (
+                  <li key={d.name} className="flex items-center justify-between gap-4 rounded-2xl border border-line bg-paper px-4 py-3.5">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="font-medium">{d.name}</span>
+                        <span className="rounded bg-paper-2 px-1.5 py-0.5 text-[11px] text-muted">{d.cat}</span>
+                      </div>
+                      <p className="mt-0.5 truncate text-xs text-muted tabular-nums">{d.line}</p>
+                    </div>
+                    <span className="shrink-0 rounded-full bg-verified-soft px-3 py-1 text-sm font-semibold text-verified tabular-nums">{d.score}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="px-1 pt-3 text-[11px] text-muted">Sample data for illustration.</p>
+            </div>
+          </div>
         </div>
+        <ul className="mx-auto grid max-w-6xl gap-4 px-5 pb-[clamp(4rem,8vw,7.5rem)] sm:grid-cols-2 lg:grid-cols-4" data-motion-sequence="viewport">
+          {[
+            ["Live stream", "New verified startups appear as soon as a founder passes, with no refresh."],
+            ["Full transcript", "Read every question and answer, with the score and critique for each round."],
+            ["Filter fast", "By category, minimum score or a keyword from the pitch."],
+            ["Act in one click", "Send a soft term sheet with valuation, cheque size and key terms, or request an intro."],
+          ].map(([t, d], i) => (
+            <li key={t} className="card-interactive rounded-2xl border border-transparent bg-surface px-6 py-5">
+              <span className="flex size-8 items-center justify-center rounded-full bg-accent-soft text-sm font-bold text-accent-ink tabular-nums">{i + 1}</span>
+              <p className="font-display mt-4 text-lg tracking-[-0.02em]">{t}</p>
+              <p className="mt-1 text-[15px] leading-relaxed text-muted">{d}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* FAQ */}
@@ -283,11 +322,13 @@ export default async function Home() {
       </section>
 
       <section className="px-3 pb-[clamp(3rem,6vw,5rem)] sm:px-4">
-        <div className="mx-auto max-w-6xl rounded-[2rem] bg-paper px-8 py-[clamp(3.5rem,7vw,5.5rem)] text-center" data-motion-sequence="viewport">
-          <h2 className="font-display mx-auto max-w-xl text-[clamp(2rem,4.5vw,3.5rem)] leading-[0.98] tracking-[-0.055em] text-balance">
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-gradient-to-br from-paper via-paper to-accent-soft px-8 py-[clamp(3.5rem,7vw,5.5rem)] text-center" data-motion-sequence="viewport">
+          <span className="fs-drift-slow pointer-events-none absolute -top-10 -left-10 size-40 rounded-full bg-accent/15" aria-hidden="true" />
+          <span className="fs-drift-medium pointer-events-none absolute -right-8 -bottom-12 size-52 rounded-[45%_55%_60%_40%] bg-accent/20" aria-hidden="true" />
+          <h2 className="font-display relative mx-auto max-w-xl text-[clamp(2rem,4.5vw,3.5rem)] leading-[0.98] tracking-[-0.055em] text-balance">
             Find out how your pitch holds up
           </h2>
-          <div>
+          <div className="relative">
             <Link href={cta.href} className="btn btn-primary mt-8">
               <BtnLabel>{cta.label}</BtnLabel>
             </Link>
